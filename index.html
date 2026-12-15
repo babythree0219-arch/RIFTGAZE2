@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地心极限法则 · 招商长图文</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+  :root{
+    --bg:#07090d;
+    --card:rgba(17,20,27,.94);
+    --line:rgba(198,160,92,.5);
+    --gold:#c6a05c;
+    --gold-soft:#e7cd96;
+    --cyan:#9fd8e6;
+    --red:#b23a3a;
+    --text:#e9edf2;
+    --muted:#b9c2cc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--bg);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);overflow-x:hidden}
+  img{max-width:100%}
+  .page{
+    width:100%;max-width:1000px;margin:0 auto;position:relative;
+    background:
+      radial-gradient(1200px 600px at 80% 0%, rgba(60,120,150,.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 30%, rgba(178,58,58,.12), transparent 60%),
+      linear-gradient(180deg,#07090d 0%,#0c1017 35%,#080a0f 100%);
+  }
+  /* 底部红色斜边装饰，呼应主视觉边框 */
+  .page::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:
+      linear-gradient(115deg, transparent 92%, rgba(178,58,58,.28) 100%),
+      linear-gradient(-115deg, transparent 92%, rgba(60,120,150,.22) 100%);
+  }
+  .page>*{position:relative;z-index:1}
+
+  /* 海报主视觉容器：署名叠加在海报顶部暗背景上 */
+  .hero-wrap{position:relative;width:100%}
+  .hero{width:100%;display:block}
+  .credits{
+    position:absolute;top:0;left:0;right:0;z-index:2;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    padding:34px 24px;flex-wrap:wrap;
+  }
+  .credits .logo-guomai{height:38px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+  .credits .logo-bili{height:42px;width:auto}
+  .credits .cross{color:var(--muted);font-size:24px;font-weight:300}
+  .credits .co{color:#f3f5f8;font-weight:700;font-size:23px;letter-spacing:3px}
+
+  /* 副标题条（原图主视觉下方衔接） */
+  .tagline{
+    text-align:center;padding:20px 24px 6px;
+  }
+  .tagline .sub{
+    font-size:24px;font-weight:500;letter-spacing:6px;color:#e4e9ee;
+    text-shadow:0 2px 10px rgba(0,0,0,.6);
+  }
+  .tagline .en{
+    margin-top:8px;font-size:16px;letter-spacing:12px;color:var(--muted);font-weight:300;
+  }
+
+  .section{padding:clamp(18px,4vw,26px) clamp(16px,4vw,34px)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(20px,3.5vw,28px) clamp(18px,3.5vw,30px);position:relative;
+    box-shadow:0 14px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card::before,.card::after{
+    content:"";position:absolute;width:10px;height:10px;border-color:var(--gold);opacity:.8;
+  }
+  .card::before{top:8px;left:8px;border-top:1px solid var(--gold);border-left:1px solid var(--gold)}
+  .card::after{bottom:8px;right:8px;border-bottom:1px solid var(--gold);border-right:1px solid var(--gold)}
+  .card + .card{margin-top:26px}
+  .card-title{
+    display:flex;align-items:center;gap:12px;font-size:27px;font-weight:900;
+    color:var(--cyan);letter-spacing:2px;margin-bottom:20px;
+  }
+  .card-title .title{color:var(--cyan)}
+  .card-title .diamond{width:14px;height:14px;background:var(--gold);transform:rotate(45deg);flex:none}
+  .card-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  .main-text{font-size:17px;line-height:1.95;color:var(--text);text-align:justify}
+
+  /* 内容主线剧照墙 */
+  .still-grid{
+    margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  .still-grid .still{
+    position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;
+    border:1px solid rgba(198,160,92,.28);
+  }
+  .still-grid .still img{width:100%;height:100%;object-fit:cover;display:block}
+  .still-grid .still::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));
+  }
+
+  ul.points{list-style:none;display:flex;flex-direction:column;gap:17px}
+  ul.points li{font-size:16px;line-height:1.85;color:var(--text);padding-left:26px;position:relative}
+  ul.points li::before{content:"◆";position:absolute;left:0;color:var(--gold);font-size:12px;top:5px}
+  ul.points li b{color:#fff;font-weight:700}
+
+  .plays{display:flex;flex-direction:column;gap:22px}
+  .play{
+    background:rgba(26,29,37,.9);border:1px solid rgba(198,160,92,.32);
+    border-radius:13px;padding:24px 26px;position:relative;
+  }
+  .play-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+  .play-num{color:var(--gold-soft);font-weight:900;font-size:22px;letter-spacing:1px}
+  .play-name{color:var(--cyan);font-weight:700;font-size:19px}
+  .play-desc{font-size:15.5px;line-height:1.85;color:var(--text);text-align:justify;margin-bottom:14px}
+  .play-fit{font-size:14px;color:var(--muted);line-height:1.7}
+  .play-fit b{color:var(--gold);font-weight:500}
+  .play-icon{
+    position:absolute;right:22px;bottom:18px;width:64px;height:64px;opacity:.5;
+  }
+
+  .footer{padding:34px 34px 44px;text-align:center}
+  .footer .tip{font-size:16px;color:var(--muted);margin-bottom:10px;letter-spacing:2px}
+  .footer .en{font-size:28px;letter-spacing:12px;color:#cfd6dd;font-weight:300}
+
+  @media(max-width:640px){
+    .section{padding:18px 16px}
+    .card{padding:18px 16px}
+    .card-title{font-size:21px;gap:10px}
+    .main-text,ul.points li{font-size:15px}
+    .tagline .sub{font-size:18px;letter-spacing:3px}
+    .tagline .en{font-size:13px;letter-spacing:8px}
+    .credits{gap:12px;padding:24px 16px;flex-wrap:wrap}
+    .credits .logo-guomai{height:30px}
+    .credits .logo-bili{height:34px}
+    .credits .co{font-size:17px}
+    .play{padding:20px 18px}
+    .play-head{gap:10px}
+    .play-num{font-size:19px}
+    .play-name{font-size:17px}
+    .play-desc{font-size:15px}
+    .play-icon{width:44px;height:44px;right:16px;bottom:14px}
+    .still-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .footer{padding:26px 18px 34px}
+    .footer .en{font-size:22px;letter-spacing:8px}
+  }
+  @media(max-width:420px){
+    .credits{gap:8px}
+    .credits .co{font-size:15px;letter-spacing:1px}
+    .still-grid{grid-template-columns:1fr}
+    .play-fit{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 海报主视觉：署名叠加在海报顶部暗背景，原图整图保留 -->
+  <div class="hero-wrap">
+    <img class="hero" src="hero.png" alt="地心极限法则 主视觉">
+    <div class="credits">
+      <img class="logo-guomai" src="guomai.png" alt="果麦智娱">
+      <span class="cross">×</span>
+      <img class="logo-bili" src="bilibili.png" alt="bilibili">
+      <span class="co">联合出品</span>
+    </div>
+  </div>
+
+  <!-- 副标题与英文装饰 -->
+  <div class="tagline">
+    <p class="sub">裂隙探索 · 生存竞技 · 法则觉醒</p>
+    <p class="en">RIFT GAZE</p>
+  </div>
+
+  <section class="section">
+    <!-- 内容主线 -->
+    <div class="card">
+      <div class="card-title"><span class="diamond"></span><span class="title">内容主线</span><span class="line"></span></div>
+      <p class="main-text">世界各地散落通往地下秘境的“大裂缝”，遗物与法则藏于迷宫深处。父亲绝症缠身，辍学少年郑荆为筹治疗费铤而走险，深入裂缝寻宝；他识破裂缝只吞不吐的铁律，转身以向导身份游走探窟者之间，在遗物、异能与等级森严的法则师世界里，争夺属于自己的极限法则。</p>
+      <div class="still-grid">
+        <div class="still"><img src="still1.jpg" alt="剧照 郑荆侧脸仰望"></div>
+        <div class="still"><img src="still2.jpg" alt="剧照 探窟者索降"></div>
+        <div class="still"><img src="still3.jpg" alt="剧照 双人仰望深渊井架"></div>
+        <div class="still"><img src="still4.jpg" alt="剧照 遗物甲虫同伴"></div>
+        <div class="still"><img src="still5.jpg" alt="剧照 帝国能源部唐珂"></div>
+        <div class="still"><img src="still6.jpg" alt="剧照 裂缝宝藏"></div>
+      </div>
+    </div>
+
+    <!-- 价值亮点 -->
+    <div class="card">
+      <div class="card-title"><span class="diamond"></span><span class="title">价值亮点</span><span class="line"></span></div>
+      <ul class="points">
+        <li><b>年轻高潜客群：</b>聚焦 Z 世代与二次元、游戏、冒险题材受众，用户画像与潮流消费品牌高度匹配</li>
+        <li><b>深度场景植入：</b>裂隙猎场、机能装备、遗物道具等剧情场景，可自然融入品牌产品与使用场景</li>
+        <li><b>IP 衍生空间：</b>角色、遗物、法则体系可延展联名周边、虚拟形象、话题玩法，反哺品牌传播</li>
+        <li><b>双平台资源加持：</b>果麦智娱内容制作能力 × 哔哩哔哩社区流量与二创生态，放大曝光与口碑</li>
+        <li><b>系列化长线运营：</b>漫画 / 动画 / 电影 / 系列剧多形态规划，合作可跨季持续、长效触达</li>
+        <li><b>高能题材自带话题：</b>冒险逆袭、热血成长与亲情羁绊并行，弹幕讨论与二创二次扩散潜力强</li>
+      </ul>
+    </div>
+
+    <!-- 创意玩法 -->
+    <div class="card">
+      <div class="card-title"><span class="diamond"></span><span class="title">创意玩法</span><span class="line"></span></div>
+      <div class="plays">
+        <div class="play">
+          <div class="play-head"><span class="play-num">01</span><span class="play-name">裂隙探窟 · 随身装备</span></div>
+          <p class="play-desc">裂缝迷宫、探窟赶路、负重寻宝是高频剧情场景，探窟者的机能装束、背包、手电照明、饮水补给与防护装备，可作为主角随身用品自然出镜，品牌随探险动作露出。</p>
+          <p class="play-fit"><b>适配行业：</b>户外机能装备 / 3C 数码智能硬件 / 运动护具</p>
+          <svg class="play-icon" viewBox="0 0 64 64" fill="none" stroke="#c6a05c" stroke-width="1.5">
+            <path d="M18 26h28v26H18z"/><path d="M26 26v-6a6 6 0 0 1 12 0v6"/>
+            <path d="M46 30h8v14h-8"/><circle cx="50" cy="37" r="3"/>
+          </svg>
+        </div>
+        <div class="play">
+          <div class="play-head"><span class="play-num">02</span><span class="play-name">法则遗物 · 收藏图鉴</span></div>
+          <p class="play-desc">遗物对应不同法则，可被法则师收集、激活与图鉴化；角色、遗物形象与法则设定可开发联名周边、虚拟形象与限定收藏，品牌借稀有遗物设定做联名套装与收集玩法。</p>
+          <p class="play-fit"><b>适配行业：</b>游戏联运联名 / 潮玩手办 / 虚拟周边</p>
+          <svg class="play-icon" viewBox="0 0 64 64" fill="none" stroke="#c6a05c" stroke-width="1.5">
+            <circle cx="26" cy="26" r="12"/><path d="M26 20l2 4 4 .5-3 3 1 4-4-2-4 2 1-4-3-3 4-.5z"/>
+            <rect x="36" y="34" width="18" height="16" rx="2"/><path d="M36 40h18"/>
+          </svg>
+        </div>
+        <div class="play">
+          <div class="play-head"><span class="play-num">03</span><span class="play-name">法则对决 · 成长竞技</span></div>
+          <p class="play-desc">极限逐级进阶与法则对决是主线爽点，主角在攻略裂隙中不断变强；快消补给、能量饮品、个护与潮流服饰可承接角色日常补给、造型与队伍形象，随成长阶段做剧情露出与角色绑定。</p>
+          <p class="play-fit"><b>适配行业：</b>饮料零食快消 / 美妆个护生活方式 / 潮流服饰</p>
+          <svg class="play-icon" viewBox="0 0 64 64" fill="none" stroke="#c6a05c" stroke-width="1.5">
+            <circle cx="32" cy="32" r="14"/><path d="M32 22v20M22 32h20"/><path d="M48 20v24M48 44h-8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p class="tip">奇幻冒险短剧项目 · 商务合作邀约</p>
+    <p class="en">RIFT GAZE</p>
+  </div>
+
+</div>
+</body>
+</html>
